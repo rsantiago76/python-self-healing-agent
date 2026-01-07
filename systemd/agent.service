@@ -1,0 +1,15 @@
+[Unit]
+Description=Python Self-Healing Agent
+After=network.target
+
+[Service]
+Type=simple
+User=replace_me
+WorkingDirectory=/opt/python-self-healing-agent
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/python-self-healing-agent/.venv/bin/python -m agent.run --config /opt/python-self-healing-agent/config/agent.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
